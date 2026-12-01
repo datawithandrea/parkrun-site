@@ -596,9 +596,9 @@
         .share-feature {
             position: relative;
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 1.3fr 0.7fr;
             align-items: center;
-            gap: clamp(36px, 6vw, 80px);
+            gap: clamp(32px, 4vw, 56px);
             overflow: hidden;
             padding: clamp(32px, 5vw, 64px);
             border-radius: var(--radius-large);
@@ -633,7 +633,7 @@
             line-height: 1.75;
         }
 
-        .share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
         .share-button {
             display: inline-flex;
@@ -641,13 +641,14 @@
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: 0 22px;
+            padding: 0 18px;
             border: 1px solid rgba(255, 255, 255, 0.34);
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.1);
             color: var(--white);
             font: inherit;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
+            white-space: nowrap;
             font-weight: 800;
             cursor: pointer;
             backdrop-filter: blur(8px);
@@ -660,9 +661,13 @@
         .share-button.is-primary:hover { background: var(--sun-light); }
         .share-button svg { width: 18px; height: 18px; }
 
+        @media (min-width: 1101px) {
+            .share-actions { flex-wrap: nowrap; }
+        }
+
         .share-status { min-height: 1.4em; margin-top: 16px; color: var(--sun-light); font-size: 0.85rem; font-weight: 700; }
 
-        /* Mock link preview, showing people what their post will look like */
+        /* Share image */
 
         .share-card {
             width: 100%;
@@ -676,21 +681,7 @@
             transform: rotate(2deg);
         }
 
-        .share-card img { width: 100%; height: auto; aspect-ratio: 1920 / 1035; object-fit: cover; }
-
-        .share-card-meta { padding: 16px 20px 18px; }
-
-        .share-card-meta span {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--body-text);
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .share-card-meta strong { display: block; color: var(--bay-dark); font-size: 0.98rem; line-height: 1.35; }
+        .share-card img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1035; object-fit: cover; }
 
         /* Closing */
 
@@ -1207,10 +1198,6 @@
                             height="1035"
                             loading="lazy"
                         >
-                        <div class="share-card-meta">
-                            <span>parkrun.datawithandrea.com.au</span>
-                            <strong>Millwater parkrun | Interactive Event Dashboard</strong>
-                        </div>
                     </div>
 
                 </div>
