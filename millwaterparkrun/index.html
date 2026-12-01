@@ -24,15 +24,15 @@
     <meta property="og:title" content="Millwater parkrun | Interactive Event Dashboard">
     <meta property="og:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
     <meta property="og:url" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/">
-    <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-facebook.png">
-    <meta property="og:image:width" content="3840">
-    <meta property="og:image:height" content="2158">
+    <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-facebook.png?v=20261201">
+    <meta property="og:image:width" content="3820">
+    <meta property="og:image:height" content="2000">
     <meta property="og:image:alt" content="Millwater parkrun Event Insights dashboard">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Millwater parkrun | Interactive Event Dashboard">
     <meta name="twitter:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
-    <meta name="twitter:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg?v=20261201">
+    <meta name="twitter:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-facebook.png?v=20261201">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -675,13 +675,18 @@
             margin-inline: auto;
             overflow: hidden;
             border-radius: var(--radius-medium);
+            padding: 12px;
             background: var(--white);
             box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
             color: var(--charcoal);
             transform: rotate(2deg);
         }
 
-        .share-card img { display: block; width: 100%; height: auto; }
+        .share-card img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1035; object-fit: cover; border-radius: 10px; }
+
+        @media (min-width: 1101px) {
+            .share-card { width: calc(100% + 44px); max-width: none; margin-inline: -22px; }
+        }
 
         /* Closing */
 
@@ -839,7 +844,7 @@
             .dashboard-tip { display: flex; }
             .share-feature { grid-template-columns: 1fr; }
             .share-section { padding: 70px 0 90px; }
-            .share-card { max-width: 380px; transform: none; }
+            .share-card { max-width: 400px; padding: 10px; transform: none; }
         }
 
         @media (max-width: 600px) {
@@ -1194,8 +1199,8 @@
                         <img
                             src="millwater-parkrun-share.jpg"
                             alt="Share image for the Millwater parkrun dashboard"
-                            width="3840"
-                            height="2158"
+                            width="1920"
+                            height="1035"
                             loading="lazy"
                         >
                     </div>
@@ -1307,7 +1312,7 @@
         // Share section
         const SHARE_URL = "https://parkrun.datawithandrea.com.au/millwaterparkrun/";
         const SHARE_IMAGE = "millwater-parkrun-share.jpg";
-        const SHARE_TEXT = "Saturday's Millwater parkrun, with a little extra \uD83D\uDCCA\ Explore the results, discover milestones, check out the clubs and age groups, and see where you fit in!";
+        const SHARE_TEXT = "Saturday's Millwater parkrun, with a little extra \uD83D\uDCCA Explore the results, discover milestones, check out the clubs and age groups, and see where you fit in!";
         const SHARE_CAPTION = SHARE_TEXT + " " + SHARE_URL;
 
         const shareStatus = document.getElementById("shareStatus");
