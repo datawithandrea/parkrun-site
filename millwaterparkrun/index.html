@@ -25,8 +25,8 @@
     <meta property="og:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
     <meta property="og:url" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/">
     <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg?v=20261201">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="720">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1035">
     <meta property="og:image:alt" content="Millwater parkrun Event Insights dashboard">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -676,7 +676,7 @@
             transform: rotate(2deg);
         }
 
-        .share-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+        .share-card img { width: 100%; height: auto; aspect-ratio: 1920 / 1035; object-fit: cover; }
 
         .share-card-meta { padding: 16px 20px 18px; }
 
@@ -1203,8 +1203,8 @@
                         <img
                             src="millwater-parkrun-share.jpg"
                             alt="Share image for the Millwater parkrun dashboard"
-                            width="1280"
-                            height="720"
+                            width="1920"
+                            height="1035"
                             loading="lazy"
                         >
                         <div class="share-card-meta">
@@ -1377,11 +1377,17 @@
 
         // Share the image and link together
         shareButton.addEventListener("click", async () => {
+            // Facebook ignores post text pre-filled by other sites, so copy it first
+            const copied = await copyCaption();
+
             try {
                 const file = await getShareFile();
 
                 // Phones and some desktops: open the share sheet with image, text and link
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    if (copied) {
+                        setShareStatus("Post text copied. If Facebook leaves the text box empty, just paste it in.");
+                    }
                     await navigator.share({ files: [file], text: SHARE_CAPTION });
                     return;
                 }
@@ -1389,9 +1395,7 @@
                 if (error && error.name === "AbortError") { return; }
             }
 
-            // Everywhere else: open Facebook, which shows the page image and link,
-            // and copy the post text so it can be pasted in
-            const copied = await copyCaption();
+            // Everywhere else: open Facebook, which shows the page image and link
             window.open(
                 "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SHARE_URL),
                 "_blank",
