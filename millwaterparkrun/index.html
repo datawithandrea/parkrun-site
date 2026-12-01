@@ -24,15 +24,15 @@
     <meta property="og:title" content="Millwater parkrun | Interactive Event Dashboard">
     <meta property="og:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
     <meta property="og:url" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/">
-    <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg?v=20261201">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
     <meta property="og:image:alt" content="Millwater parkrun Event Insights dashboard">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Millwater parkrun | Interactive Event Dashboard">
     <meta name="twitter:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
-    <meta name="twitter:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg">
+    <meta name="twitter:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg?v=20261201">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -569,39 +569,6 @@
             border: 0;
         }
 
-        /* Placeholder: delete this block and its markup once the iframe is in place */
-
-        .dashboard-pending {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding: 36px;
-            text-align: center;
-            background:
-                radial-gradient(circle at 30% 20%, rgba(224, 148, 74, 0.12), transparent 48%),
-                var(--bay-pale);
-        }
-
-        .dashboard-pending-icon {
-            display: flex;
-            width: 60px;
-            height: 60px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: var(--white);
-            box-shadow: var(--shadow-small);
-            color: var(--bay-dark);
-        }
-
-        .dashboard-pending-icon svg { width: 26px; height: 26px; }
-        .dashboard-pending strong { color: var(--bay-dark); font-size: 1.05rem; }
-        .dashboard-pending p { max-width: 420px; color: var(--body-text); font-size: 0.88rem; line-height: 1.65; }
-
         .dashboard-tip {
             display: none;
             width: 100%;
@@ -644,7 +611,7 @@
             box-shadow: var(--shadow-small);
         }
 
-        .share-preview img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+        .share-preview img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 
         .share-copy .eyebrow { margin-bottom: 14px; color: var(--bay-mid); }
 
@@ -880,7 +847,6 @@
             .dashboard-shell { padding: 8px; border-radius: 20px; }
             .dashboard-toolbar { padding: 12px 10px 17px; }
             .dashboard-frame { min-height: 400px; border-radius: 14px; aspect-ratio: auto; }
-            .dashboard-pending { padding: 26px; }
             .dashboard-tip { padding: 16px; font-size: 0.82rem; }
             .closing-section { padding: 90px 0; }
             .closing-content h2 { font-size: 2.65rem; }
@@ -1123,35 +1089,12 @@
 
                     <div class="dashboard-frame">
 
-                        <!--
-                            TO GO LIVE:
-                            1. Delete the whole <div class="dashboard-pending"> block below.
-                            2. Uncomment the iframe and paste in the Power BI "Publish to web" link.
-                            3. Optionally delete the ".dashboard-pending" CSS rules.
-                        -->
-
-                        <div class="dashboard-pending">
-                            <div class="dashboard-pending-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3 3v18h18"></path>
-                                    <path d="M7 15l4-4 3 3 5-6"></path>
-                                </svg>
-                            </div>
-                            <strong>The Millwater dashboard is on its way</strong>
-                            <p>
-                                The interactive dashboard is being prepared and
-                                will appear here soon.
-                            </p>
-                        </div>
-
-                        <!--
                         <iframe
                             title="Millwater parkrun"
-                            src="PASTE_POWER_BI_LINK_HERE"
+                            src="https://app.powerbi.com/view?r=eyJrIjoiNWVlNmRhODAtNTY0NS00Y2IzLTljYWQtM2MyNWJmYjBhNWZkIiwidCI6ImFkNWEwYmM3LWM4YjMtNDMzNC04NzNlLWJkODQ1NzMxMGIzZSJ9"
                             frameborder="0"
                             allowfullscreen="true"
                         ></iframe>
-                        -->
 
                     </div>
 
@@ -1176,8 +1119,8 @@
                         <img
                             src="millwater-parkrun-share.jpg"
                             alt="Share image for the Millwater parkrun dashboard"
-                            width="1200"
-                            height="630"
+                            width="1280"
+                            height="720"
                             loading="lazy"
                         >
                     </div>
@@ -1326,7 +1269,7 @@
         // Share panel
         const SHARE_URL = "https://parkrun.datawithandrea.com.au/millwaterparkrun/";
         const SHARE_IMAGE = "millwater-parkrun-share.jpg";
-        const SHARE_TEXT = "Explore the interactive Millwater parkrun dashboard, with results, milestones and stories from our community.";
+        const SHARE_TEXT = "Millwater parkrun, but make it interactive \uD83D\uDCCA\uD83C\uDFC3 Poke around Saturday's results, milestones, clubs and age groups and see where you landed \uD83D\uDC40";
 
         const shareStatus = document.getElementById("shareStatus");
         const shareImageButton = document.getElementById("shareImageButton");
@@ -1350,7 +1293,7 @@
 
         shareImageButton.addEventListener("click", async () => {
             try {
-                const response = await fetch(SHARE_IMAGE);
+                const response = await fetch(SHARE_IMAGE, { cache: "no-store" });
                 const blob = await response.blob();
                 const file = new File([blob], SHARE_IMAGE, { type: blob.type || "image/jpeg" });
                 const isTouch = window.matchMedia("(pointer: coarse)").matches;
