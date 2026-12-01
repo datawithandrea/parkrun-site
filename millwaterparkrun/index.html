@@ -682,7 +682,7 @@
             transform: rotate(2deg);
         }
 
-        .share-card img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1035; object-fit: cover; border-radius: 10px; }
+        .share-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 
         @media (min-width: 1101px) {
             .share-card { width: calc(100% + 44px); max-width: none; margin-inline: -22px; }
@@ -1200,7 +1200,7 @@
                             src="millwater-parkrun-share.jpg"
                             alt="Share image for the Millwater parkrun dashboard"
                             width="1920"
-                            height="1035"
+                            height="1080"
                             loading="lazy"
                         >
                     </div>
@@ -1320,9 +1320,20 @@
         const saveImageButton = document.getElementById("saveImageButton");
         const copyCaptionButton = document.getElementById("copyCaptionButton");
 
-        function setShareStatus(message) {
+        function setShareStatus(message, duration = 6000) {
             shareStatus.textContent = message;
-            setTimeout(() => { shareStatus.textContent = ""; }, 6000);
+            setTimeout(() => { shareStatus.textContent = ""; }, duration);
+        }
+
+        function saveFile(file) {
+            const objectUrl = URL.createObjectURL(file);
+            const link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = SHARE_IMAGE;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
         }
 
         async function getShareFile() {
@@ -1343,15 +1354,7 @@
         // Save the image to the device
         saveImageButton.addEventListener("click", async () => {
             try {
-                const file = await getShareFile();
-                const objectUrl = URL.createObjectURL(file);
-                const link = document.createElement("a");
-                link.href = objectUrl;
-                link.download = SHARE_IMAGE;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+                saveFile(await getShareFile());
                 setShareStatus("Image saved. Add it to your post and include the link.");
             } catch (error) {
                 window.open(SHARE_IMAGE, "_blank");
@@ -1371,9 +1374,10 @@
         shareButton.addEventListener("click", async () => {
             // Facebook ignores post text pre-filled by other sites, so copy it first
             const copied = await copyCaption();
+            let file = null;
 
             try {
-                const file = await getShareFile();
+                file = await getShareFile();
 
                 // Phones and some desktops: open the share sheet with image, text and link
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1387,13 +1391,18 @@
                 if (error && error.name === "AbortError") { return; }
             }
 
-            // Everywhere else: open Facebook, which shows the page image and link
-            window.open(
-                "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SHARE_URL),
-                "_blank",
-                "noopener"
+            // Everywhere else: Facebook squashes link preview images, so post the image
+            // as a photo instead. Save it, copy the text and open Facebook.
+            if (file) { saveFile(file); }
+
+            window.open("https://www.facebook.com/", "_blank", "noopener");
+
+            setShareStatus(
+                copied
+                    ? "Image saved and post text copied. In Facebook, start a post, add the saved image and paste your text."
+                    : "Image saved. In Facebook, start a post and add the saved image, then paste the link.",
+                15000
             );
-            setShareStatus(copied ? "Facebook is opening. Your post text is copied, so just paste it in." : "Facebook is opening.");
         });
     </script>
 
