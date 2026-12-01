@@ -17,6 +17,23 @@
     <meta name="description" content="Millwater parkrun dashboard with results, stats, milestones, clubs, age groups, volunteers and parkrun insights.">
     <title>Millwater parkrun Dashboard | Stats, Results & Insights</title>
 
+    <link rel="canonical" href="https://parkrun.datawithandrea.com.au/millwaterparkrun/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Event Insights">
+    <meta property="og:title" content="Millwater parkrun | Interactive Event Dashboard">
+    <meta property="og:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
+    <meta property="og:url" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/">
+    <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Millwater parkrun Event Insights dashboard">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Millwater parkrun | Interactive Event Dashboard">
+    <meta name="twitter:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
+    <meta name="twitter:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-share.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -605,6 +622,71 @@
         .dashboard-tip strong { color: var(--bay-dark); }
         .dashboard-tip svg { width: 20px; min-width: 20px; height: 20px; margin-top: 2px; color: var(--grass); }
 
+        /* Share panel */
+
+        .share-panel {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: 34px;
+            margin-top: 34px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-large);
+            background: var(--white);
+            box-shadow: var(--shadow-small);
+        }
+
+        .share-preview {
+            overflow: hidden;
+            border-radius: var(--radius-medium);
+            background: var(--bay-pale);
+            box-shadow: var(--shadow-small);
+        }
+
+        .share-preview img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+
+        .share-copy .eyebrow { margin-bottom: 14px; color: var(--bay-mid); }
+
+        .share-copy h3 {
+            margin-bottom: 10px;
+            color: var(--bay-dark);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.15;
+        }
+
+        .share-copy p { margin-bottom: 20px; color: var(--body-text); font-size: 0.93rem; line-height: 1.7; }
+
+        .share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .share-button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 20px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--white);
+            color: var(--bay-dark);
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .share-button:hover { transform: translateY(-2px); border-color: rgba(42, 97, 115, 0.4); }
+        .share-button.is-primary { border-color: transparent; background: var(--sun); }
+        .share-button.is-primary:hover { background: var(--sun-light); }
+        .share-button svg { width: 18px; height: 18px; }
+
+        .share-status { min-height: 1.4em; margin-top: 14px; color: var(--grass); font-size: 0.82rem; font-weight: 700; }
+
         /* Closing */
 
         .closing-section {
@@ -759,6 +841,7 @@
             .tutorial-card:last-child { grid-column: 1 / -1; }
             .dashboard-section, .tutorial-section { padding: 90px 0; }
             .dashboard-tip { display: flex; }
+            .share-panel { grid-template-columns: 1fr; gap: 24px; }
         }
 
         @media (max-width: 600px) {
@@ -1087,6 +1170,57 @@
                     </p>
                 </div>
 
+                <div class="share-panel reveal" id="share">
+
+                    <div class="share-preview">
+                        <img
+                            src="millwater-parkrun-share.jpg"
+                            alt="Share image for the Millwater parkrun dashboard"
+                            width="1200"
+                            height="630"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="share-copy">
+
+                        <div class="eyebrow">Share the dashboard</div>
+
+                        <h3>Want a shareable image for social media?</h3>
+
+                        <p>
+                            Save the image, add it to your post and include the
+                            link so your community can explore the dashboard
+                            too.
+                        </p>
+
+                        <div class="share-actions">
+
+                            <button class="share-button is-primary" id="shareImageButton" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3v12"></path>
+                                    <path d="m7 10 5 5 5-5"></path>
+                                    <path d="M5 21h14"></path>
+                                </svg>
+                                Save the image
+                            </button>
+
+                            <button class="share-button" id="copyCaptionButton" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                                    <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+                                </svg>
+                                Copy post text and link
+                            </button>
+
+                        </div>
+
+                        <div class="share-status" id="shareStatus" role="status" aria-live="polite"></div>
+
+                    </div>
+
+                </div>
+
             </div>
         </section>
 
@@ -1187,6 +1321,62 @@
 
         scrollTopButton.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Share panel
+        const SHARE_URL = "https://parkrun.datawithandrea.com.au/millwaterparkrun/";
+        const SHARE_IMAGE = "millwater-parkrun-share.jpg";
+        const SHARE_TEXT = "Explore the interactive Millwater parkrun dashboard, with results, milestones and stories from our community.";
+
+        const shareStatus = document.getElementById("shareStatus");
+        const shareImageButton = document.getElementById("shareImageButton");
+        const copyCaptionButton = document.getElementById("copyCaptionButton");
+
+        function setShareStatus(message) {
+            shareStatus.textContent = message;
+            setTimeout(() => { shareStatus.textContent = ""; }, 5000);
+        }
+
+        function downloadImage(blob) {
+            const objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = SHARE_IMAGE;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        }
+
+        shareImageButton.addEventListener("click", async () => {
+            try {
+                const response = await fetch(SHARE_IMAGE);
+                const blob = await response.blob();
+                const file = new File([blob], SHARE_IMAGE, { type: blob.type || "image/jpeg" });
+                const isTouch = window.matchMedia("(pointer: coarse)").matches;
+
+                // On phones, open the share sheet with the image and link together
+                if (isTouch && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], text: SHARE_TEXT + " " + SHARE_URL });
+                    return;
+                }
+
+                downloadImage(blob);
+                setShareStatus("Image saved. Add it to your post and include the link.");
+            } catch (error) {
+                if (error && error.name === "AbortError") { return; }
+                window.open(SHARE_IMAGE, "_blank");
+            }
+        });
+
+        copyCaptionButton.addEventListener("click", async () => {
+            const caption = SHARE_TEXT + " " + SHARE_URL;
+            try {
+                await navigator.clipboard.writeText(caption);
+                setShareStatus("Copied. Paste it into your post.");
+            } catch (error) {
+                window.prompt("Copy your post text:", caption);
+            }
         });
     </script>
 
