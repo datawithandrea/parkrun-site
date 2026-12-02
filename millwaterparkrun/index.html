@@ -24,15 +24,10 @@
     <meta property="og:title" content="Millwater parkrun | Interactive Event Dashboard">
     <meta property="og:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
     <meta property="og:url" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/">
-    <meta property="og:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-facebook.png?v=20261201">
-    <meta property="og:image:width" content="2400">
-    <meta property="og:image:height" content="1257">
-    <meta property="og:image:alt" content="Millwater parkrun Event Insights dashboard">
 
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Millwater parkrun | Interactive Event Dashboard">
     <meta name="twitter:description" content="Explore Millwater parkrun through interactive statistics, milestones, participation patterns and the stories behind the results.">
-    <meta name="twitter:image" content="https://parkrun.datawithandrea.com.au/millwaterparkrun/millwater-parkrun-facebook.png?v=20261201">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -665,8 +660,6 @@
             .share-actions { flex-wrap: nowrap; }
         }
 
-        .share-status { min-height: 1.4em; margin-top: 16px; color: var(--sun-light); font-size: 0.85rem; font-weight: 700; }
-
         /* Share image */
 
         .share-card {
@@ -682,11 +675,47 @@
             transform: rotate(2deg);
         }
 
-        .share-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+        /* A background image, not an <img>, so Facebook does not pick it up as the link preview */
+        .share-card-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            background: #e9f0f1 url("millwater-parkrun-share.jpg?v=20261201") center / cover no-repeat;
+        }
 
         @media (min-width: 1101px) {
             .share-card { width: calc(100% + 44px); max-width: none; margin-inline: -22px; }
         }
+
+        /* Pop-up message */
+
+        .toast {
+            position: fixed;
+            z-index: 60;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: max-content;
+            max-width: min(460px, calc(100% - 32px));
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            background: var(--bay-dark);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            color: var(--white);
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.5;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+        .toast svg { width: 20px; min-width: 20px; height: 20px; margin-top: 1px; color: var(--sun-light); }
 
         /* Closing */
 
@@ -1167,19 +1196,14 @@
                         <h3>Want a shareable image for social media?</h3>
 
                         <p>
-                            Post the dashboard to your club page or group, with
-                            the image and link together, so your community can
-                            jump straight in.
+                            Save the image, copy the post text and link, then add
+                            both to your club page or group so your
+                            community can jump straight in.
                         </p>
 
                         <div class="share-actions">
 
-                            <button class="share-button is-primary" id="shareButton" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path></svg>
-                                Share image and link
-                            </button>
-
-                            <button class="share-button" id="saveImageButton" type="button">
+                            <button class="share-button is-primary" id="saveImageButton" type="button">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
                                 Save the image
                             </button>
@@ -1191,18 +1215,10 @@
 
                         </div>
 
-                        <div class="share-status" id="shareStatus" role="status" aria-live="polite"></div>
-
                     </div>
 
                     <div class="share-card">
-                        <img
-                            src="millwater-parkrun-share.jpg"
-                            alt="Share image for the Millwater parkrun dashboard"
-                            width="1920"
-                            height="1080"
-                            loading="lazy"
-                        >
+                        <div class="share-card-image" role="img" aria-label="Share image for the Millwater parkrun dashboard"></div>
                     </div>
 
                 </div>
@@ -1261,6 +1277,13 @@
         </svg>
     </button>
 
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+        <span id="toastMessage"></span>
+    </div>
+
     <script>
         const menuButton = document.getElementById("menuButton");
         const navigationLinks = document.getElementById("navigationLinks");
@@ -1315,14 +1338,29 @@
         const SHARE_TEXT = "Saturday's Millwater parkrun, with a little extra \uD83D\uDCCA Explore the results, discover milestones, check out the clubs and age groups, and see where you fit in!";
         const SHARE_CAPTION = SHARE_TEXT + " " + SHARE_URL;
 
-        const shareStatus = document.getElementById("shareStatus");
-        const shareButton = document.getElementById("shareButton");
         const saveImageButton = document.getElementById("saveImageButton");
         const copyCaptionButton = document.getElementById("copyCaptionButton");
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
 
-        function setShareStatus(message, duration = 6000) {
-            shareStatus.textContent = message;
-            setTimeout(() => { shareStatus.textContent = ""; }, duration);
+        const isTouch = window.matchMedia("(pointer: coarse)").matches;
+        const isIOS =
+            /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        let toastTimer;
+
+        function showToast(message, duration = 7000) {
+            toastMessage.textContent = message;
+            toast.classList.add("visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("visible"), duration);
+        }
+
+        async function getShareFile() {
+            const response = await fetch(SHARE_IMAGE, { cache: "no-store" });
+            const blob = await response.blob();
+            return new File([blob], SHARE_IMAGE, { type: blob.type || "image/jpeg" });
         }
 
         function saveFile(file) {
@@ -1336,73 +1374,42 @@
             setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
         }
 
-        async function getShareFile() {
-            const response = await fetch(SHARE_IMAGE, { cache: "no-store" });
-            const blob = await response.blob();
-            return new File([blob], SHARE_IMAGE, { type: blob.type || "image/jpeg" });
-        }
-
-        async function copyCaption() {
-            try {
-                await navigator.clipboard.writeText(SHARE_CAPTION);
-                return true;
-            } catch (error) {
-                return false;
-            }
-        }
-
-        // Save the image to the device
+        // Save the image
         saveImageButton.addEventListener("click", async () => {
             try {
-                saveFile(await getShareFile());
-                setShareStatus("Image saved. Add it to your post and include the link.");
+                const file = await getShareFile();
+
+                // iPhones and iPads cannot save straight to Photos from a web page,
+                // so open the share menu, which has a Save Image option
+                if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    showToast("Tap Save Image in the menu to add it to your Photos, then attach it to your post.", 9000);
+                    await navigator.share({ files: [file] });
+                    showToast("Done. Your image is ready to attach to your post.");
+                    return;
+                }
+
+                saveFile(file);
+
+                showToast(
+                    isTouch
+                        ? "Image downloaded to your phone. Find it in your gallery or Downloads, ready to attach to your post."
+                        : "Image saved to your Downloads folder, ready to attach to your post."
+                );
             } catch (error) {
+                if (error && error.name === "AbortError") { return; }
                 window.open(SHARE_IMAGE, "_blank");
+                showToast("Press and hold the image to save it, then attach it to your post.");
             }
         });
 
         // Copy the post text and link
         copyCaptionButton.addEventListener("click", async () => {
-            if (await copyCaption()) {
-                setShareStatus("Copied. Paste it into your post.");
-            } else {
+            try {
+                await navigator.clipboard.writeText(SHARE_CAPTION);
+                showToast("Post text and link copied. Paste it into your post.");
+            } catch (error) {
                 window.prompt("Copy your post text:", SHARE_CAPTION);
             }
-        });
-
-        // Share the image and link together
-        shareButton.addEventListener("click", async () => {
-            // Facebook ignores post text pre-filled by other sites, so copy it first
-            const copied = await copyCaption();
-            let file = null;
-
-            try {
-                file = await getShareFile();
-
-                // Phones and some desktops: open the share sheet with image, text and link
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    if (copied) {
-                        setShareStatus("Post text copied. If Facebook leaves the text box empty, just paste it in.");
-                    }
-                    await navigator.share({ files: [file], text: SHARE_CAPTION });
-                    return;
-                }
-            } catch (error) {
-                if (error && error.name === "AbortError") { return; }
-            }
-
-            // Everywhere else: Facebook squashes link preview images, so post the image
-            // as a photo instead. Save it, copy the text and open Facebook.
-            if (file) { saveFile(file); }
-
-            window.open("https://www.facebook.com/", "_blank", "noopener");
-
-            setShareStatus(
-                copied
-                    ? "Image saved and post text copied. In Facebook, start a post, add the saved image and paste your text."
-                    : "Image saved. In Facebook, start a post and add the saved image, then paste the link.",
-                15000
-            );
         });
     </script>
 
