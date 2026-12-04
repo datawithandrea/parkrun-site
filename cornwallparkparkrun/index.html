@@ -799,88 +799,79 @@
         /* Share */
 
         .share-section {
-            padding: 110px 0 120px;
-            overflow: hidden;
+            padding: 90px 0 110px;
             background: var(--park-pale);
         }
 
-        .share-section::before {
-            position: absolute;
-            top: -190px;
-            right: -170px;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            background: rgba(77, 96, 89, 0.08);
-            content: "";
-        }
-
-        .share-grid {
+        .share-feature {
             position: relative;
-            z-index: 2;
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 1.3fr 0.7fr;
             align-items: center;
-            gap: clamp(40px, 6vw, 80px);
-        }
-
-        .share-preview {
+            gap: clamp(32px, 4vw, 56px);
             overflow: hidden;
-            border: 1px solid var(--border);
+            padding: clamp(32px, 5vw, 64px);
             border-radius: var(--radius-large);
-            background: var(--white);
+            background:
+                linear-gradient(
+                    100deg,
+                    rgba(28, 41, 38, 0.95) 0%,
+                    rgba(36, 51, 47, 0.84) 52%,
+                    rgba(48, 66, 60, 0.62) 100%
+                ),
+                url("cornwallpark-parkrun-hero.jpg")
+                center 60% / cover no-repeat;
             box-shadow: var(--shadow);
-        }
-
-        .share-preview img {
-            width: 100%;
-            height: auto;
+            color: var(--white);
         }
 
         .share-copy .eyebrow {
-            margin-bottom: 18px;
-            color: var(--park-mid);
+            margin-bottom: 16px;
+            color: var(--dawn-light);
         }
 
         .share-copy h2 {
-            margin-bottom: 18px;
-            color: var(--park-dark);
-            font-size: clamp(2rem, 4.6vw, 3.3rem);
+            margin-bottom: 14px;
+            color: var(--white);
+            font-size: clamp(1.9rem, 4vw, 3rem);
             font-weight: 800;
-            letter-spacing: -0.055em;
+            letter-spacing: -0.05em;
             line-height: 1.08;
         }
 
         .share-copy > p {
+            max-width: 480px;
             margin-bottom: 28px;
-            color: var(--body-text);
+            color: rgba(255, 255, 255, 0.82);
             font-size: 1rem;
-            line-height: 1.8;
+            line-height: 1.75;
         }
 
         .share-actions {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .share-button {
             display: inline-flex;
-            min-height: 54px;
+            min-height: 52px;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 0 24px;
-            border: 0;
+            gap: 9px;
+            padding: 0 18px;
+            border: 1px solid rgba(255, 255, 255, 0.34);
             border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
             font: inherit;
-            font-size: 0.89rem;
+            font-size: 0.84rem;
             font-weight: 800;
+            white-space: nowrap;
             cursor: pointer;
-            transition:
-                transform 0.25s ease,
-                background 0.25s ease,
-                border-color 0.25s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
         .share-button svg {
@@ -890,9 +881,12 @@
 
         .share-button:hover {
             transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.18);
         }
 
         .share-button-primary {
+            border-color: transparent;
             background: var(--dawn);
             color: var(--park-dark);
         }
@@ -902,73 +896,45 @@
         }
 
         .share-button-secondary {
-            border: 1px solid var(--park-dark);
-            background: transparent;
-            color: var(--park-dark);
+            border-color: rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
         }
 
         .share-button-secondary:hover {
-            background: var(--park-dark);
+            border-color: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.18);
             color: var(--white);
         }
 
         .share-status {
             min-height: 1.5em;
             margin-top: 14px;
-            color: var(--park);
+            color: var(--dawn-light);
             font-size: 0.84rem;
             font-weight: 700;
-        }
-
-        .share-modal-overlay {
-            position: fixed;
-            z-index: 100;
-            inset: 0;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: rgba(20, 30, 27, 0.7);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-        }
-
-        .share-modal-overlay.open {
-            display: flex;
-        }
-
-        .share-modal {
-            width: min(420px, 100%);
-            padding: 34px 28px 28px;
-            border-radius: var(--radius-large);
-            background: var(--white);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-            text-align: center;
-        }
-
-        .share-modal-icon {
-            display: flex;
-            width: 58px;
-            height: 58px;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            border-radius: 50%;
-            background: var(--park-light);
-            color: var(--park-dark);
-        }
-
-        .share-modal-icon svg {
-            width: 28px;
-            height: 28px;
-        }
-
-        .share-modal h3 {
-            margin-bottom: 10px;
-            color: var(--park-dark);
-            font-size: 1.3rem;
-            font-weight: 800;
             letter-spacing: -0.03em;
+        }
+
+        /* Share image card */
+
+        .share-card {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--radius-medium);
+            padding: 12px;
+            background: var(--white);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+            transform: rotate(2deg);
+        }
+
+        .share-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            object-fit: cover;
         }
 
         .share-modal p {
@@ -982,20 +948,51 @@
             width: 100%;
         }
 
-        @media (min-width: 601px) {
+        @media (min-width: 1101px) {
             .share-actions {
-                flex-direction: row;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
+            }
+
+            .share-card {
+                width: calc(100% + 44px);
+                max-width: none;
+                margin-inline: -22px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .share-feature {
+                grid-template-columns: 1fr;
+            }
+
+            .share-card {
+                max-width: 400px;
             }
         }
 
         @media (max-width: 850px) {
             .share-section {
-                padding: 90px 0;
+                padding: 70px 0 90px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .share-feature {
+                padding: 28px 22px;
+                border-radius: 24px;
             }
 
-            .share-grid {
-                grid-template-columns: 1fr;
+            .share-actions {
+                flex-direction: column;
+            }
+
+            .share-button {
+                width: 100%;
+            }
+
+            .share-card {
+                padding: 10px;
+                transform: none;
             }
         }
 
@@ -1809,35 +1806,16 @@
             </div>
         </section>
 
-        <section
-            class="share-section"
-            id="share"
-        >
+        <section class="share-section" id="share">
             <div class="page-width">
 
-                <div class="share-grid">
+                <div class="share-feature reveal">
 
-                    <figure
-                        class="share-preview reveal"
-                        id="sharePreview"
-                    >
-                        <img
-                            id="shareImage"
-                            src="cornwallpark-parkrun-share.jpg"
-                            alt="Cornwall Park parkrun dashboard snapshot for the latest event"
-                            loading="lazy"
-                        >
-                    </figure>
+                    <div class="share-copy">
 
-                    <div class="share-copy reveal">
+                        <div class="eyebrow">Spread the word</div>
 
-                        <div class="eyebrow">
-                            Spread the word
-                        </div>
-
-                        <h2>
-                            Show off this week's dashboard.
-                        </h2>
+                        <h2>Show off this week's dashboard.</h2>
 
                         <p>
                             Grab the image, copy the caption and drop both
@@ -1897,6 +1875,15 @@
                         ></p>
 
                     </div>
+
+                    <figure class="share-card" id="sharePreview">
+                        <img
+                            id="shareImage"
+                            src="cornwallpark-parkrun-share.jpg"
+                            alt="Cornwall Park parkrun dashboard snapshot for the latest event"
+                            loading="lazy"
+                        >
+                    </figure>
 
                 </div>
 
