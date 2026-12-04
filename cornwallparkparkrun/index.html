@@ -937,6 +937,56 @@
             object-fit: cover;
         }
 
+        .share-modal-overlay {
+            position: fixed;
+            z-index: 100;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(20, 30, 27, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .share-modal-overlay.open {
+            display: flex;
+        }
+
+        .share-modal {
+            width: min(420px, 100%);
+            padding: 34px 28px 28px;
+            border-radius: var(--radius-large);
+            background: var(--white);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .share-modal-icon {
+            display: flex;
+            width: 58px;
+            height: 58px;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--park-light);
+            color: var(--park-dark);
+        }
+
+        .share-modal-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .share-modal h3 {
+            margin-bottom: 10px;
+            color: var(--park-dark);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
         .share-modal p {
             margin-bottom: 24px;
             color: var(--body-text);
