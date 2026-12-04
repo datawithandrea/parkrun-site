@@ -796,6 +796,209 @@
             color: var(--park);
         }
 
+        /* Share */
+
+        .share-section {
+            padding: 110px 0 120px;
+            overflow: hidden;
+            background: var(--park-pale);
+        }
+
+        .share-section::before {
+            position: absolute;
+            top: -190px;
+            right: -170px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(77, 96, 89, 0.08);
+            content: "";
+        }
+
+        .share-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: clamp(40px, 6vw, 80px);
+        }
+
+        .share-preview {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-large);
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .share-preview img {
+            width: 100%;
+            height: auto;
+        }
+
+        .share-copy .eyebrow {
+            margin-bottom: 18px;
+            color: var(--park-mid);
+        }
+
+        .share-copy h2 {
+            margin-bottom: 18px;
+            color: var(--park-dark);
+            font-size: clamp(2rem, 4.6vw, 3.3rem);
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 1.08;
+        }
+
+        .share-copy > p {
+            margin-bottom: 28px;
+            color: var(--body-text);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .share-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .share-button {
+            display: inline-flex;
+            min-height: 54px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 24px;
+            border: 0;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 0.89rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .share-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .share-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .share-button-primary {
+            background: var(--dawn);
+            color: var(--park-dark);
+        }
+
+        .share-button-primary:hover {
+            background: var(--dawn-light);
+        }
+
+        .share-button-secondary {
+            border: 1px solid var(--park-dark);
+            background: transparent;
+            color: var(--park-dark);
+        }
+
+        .share-button-secondary:hover {
+            background: var(--park-dark);
+            color: var(--white);
+        }
+
+        .share-status {
+            min-height: 1.5em;
+            margin-top: 14px;
+            color: var(--park);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .share-modal-overlay {
+            position: fixed;
+            z-index: 100;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(20, 30, 27, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .share-modal-overlay.open {
+            display: flex;
+        }
+
+        .share-modal {
+            width: min(420px, 100%);
+            padding: 34px 28px 28px;
+            border-radius: var(--radius-large);
+            background: var(--white);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .share-modal-icon {
+            display: flex;
+            width: 58px;
+            height: 58px;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--park-light);
+            color: var(--park-dark);
+        }
+
+        .share-modal-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .share-modal h3 {
+            margin-bottom: 10px;
+            color: var(--park-dark);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .share-modal p {
+            margin-bottom: 24px;
+            color: var(--body-text);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .share-modal .share-button {
+            width: 100%;
+        }
+
+        @media (min-width: 601px) {
+            .share-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .share-section {
+                padding: 90px 0;
+            }
+
+            .share-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Closing */
 
         .closing-section {
@@ -1606,6 +1809,141 @@
             </div>
         </section>
 
+        <section
+            class="share-section"
+            id="share"
+        >
+            <div class="page-width">
+
+                <div class="share-grid">
+
+                    <figure
+                        class="share-preview reveal"
+                        id="sharePreview"
+                    >
+                        <img
+                            id="shareImage"
+                            src="cornwallpark-parkrun-share.jpg"
+                            alt="Cornwall Park parkrun dashboard snapshot for the latest event"
+                            loading="lazy"
+                        >
+                    </figure>
+
+                    <div class="share-copy reveal">
+
+                        <div class="eyebrow">
+                            Spread the word
+                        </div>
+
+                        <h2>
+                            Show off this week's dashboard.
+                        </h2>
+
+                        <p>
+                            Grab the image, copy the caption and drop both
+                            into your next Cornwall Park parkrun post.
+                        </p>
+
+                        <div class="share-actions">
+
+                            <button
+                                class="share-button share-button-primary"
+                                id="saveImageButton"
+                                type="button"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3v12"></path>
+                                    <path d="m7 10 5 5 5-5"></path>
+                                    <path d="M5 21h14"></path>
+                                </svg>
+                                Save the image
+                            </button>
+
+                            <button
+                                class="share-button share-button-secondary"
+                                id="copyPostButton"
+                                type="button"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                                    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+                                </svg>
+                                <span id="copyPostLabel">Copy post text and link</span>
+                            </button>
+
+                        </div>
+
+                        <p
+                            class="share-status"
+                            id="shareStatus"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <div
+            class="share-modal-overlay"
+            id="shareModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shareModalTitle"
+        >
+            <div class="share-modal">
+
+                <div class="share-modal-icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                </div>
+
+                <h3 id="shareModalTitle">Image saved</h3>
+
+                <p>
+                    Look in your Downloads folder, or in the Files app if you
+                    are on an iPhone. It is ready to attach to your post.
+                </p>
+
+                <button
+                    class="share-button share-button-primary"
+                    id="closeShareModal"
+                    type="button"
+                >
+                    Got it
+                </button>
+
+            </div>
+        </div>
+
         <section class="closing-section">
             <div class="page-width">
 
@@ -1786,6 +2124,145 @@
                 });
             }
         );
+
+        // Share section
+
+        const SHARE_IMAGE_URL = "cornwallpark-parkrun-share.jpg";
+        const SHARE_FILE_NAME = "cornwall-park-parkrun-dashboard.jpg";
+        const SHARE_PAGE_URL =
+            "https://parkrun.datawithandrea.com.au/cornwallparkparkrun/";
+        const SHARE_CAPTION =
+            "Your Cornwall Park parkrun results just got a glow-up. " +
+            "Hunt down your name, spot the milestones and see how the whole " +
+            "field stacked up this week.";
+
+        const saveImageButton =
+            document.getElementById("saveImageButton");
+
+        const copyPostButton =
+            document.getElementById("copyPostButton");
+
+        const copyPostLabel =
+            document.getElementById("copyPostLabel");
+
+        const shareStatus =
+            document.getElementById("shareStatus");
+
+        const shareModal =
+            document.getElementById("shareModal");
+
+        const closeShareModalButton =
+            document.getElementById("closeShareModal");
+
+        const shareImage =
+            document.getElementById("shareImage");
+
+        const sharePreview =
+            document.getElementById("sharePreview");
+
+        shareImage.addEventListener("error", () => {
+            sharePreview.style.display = "none";
+        });
+
+        function openShareModal() {
+            shareModal.classList.add("open");
+            closeShareModalButton.focus();
+        }
+
+        function closeShareModal() {
+            shareModal.classList.remove("open");
+            saveImageButton.focus();
+        }
+
+        saveImageButton.addEventListener("click", async () => {
+            shareStatus.textContent = "";
+
+            try {
+                const response = await fetch(SHARE_IMAGE_URL, {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Image not found");
+                }
+
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = blobUrl;
+                link.download = SHARE_FILE_NAME;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
+                openShareModal();
+            } catch (error) {
+                shareStatus.textContent =
+                    "Sorry, the image could not be saved. Try again in a moment.";
+            }
+        });
+
+        async function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+
+            const helper = document.createElement("textarea");
+            helper.value = text;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand("copy");
+            helper.remove();
+        }
+
+        copyPostButton.addEventListener("click", async () => {
+            shareStatus.textContent = "";
+
+            try {
+                await copyToClipboard(
+                    SHARE_CAPTION + "\n\n" + SHARE_PAGE_URL
+                );
+
+                copyPostLabel.textContent = "Copied!";
+                shareStatus.textContent =
+                    "Post text and link copied. Paste it into your post.";
+
+                setTimeout(() => {
+                    copyPostLabel.textContent =
+                        "Copy post text and link";
+                }, 2500);
+            } catch (error) {
+                shareStatus.textContent =
+                    "Sorry, copying did not work. Please try again.";
+            }
+        });
+
+        closeShareModalButton.addEventListener(
+            "click",
+            closeShareModal
+        );
+
+        shareModal.addEventListener("click", (event) => {
+            if (event.target === shareModal) {
+                closeShareModal();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (
+                event.key === "Escape" &&
+                shareModal.classList.contains("open")
+            ) {
+                closeShareModal();
+            }
+        });
     </script>
 
 </body>
