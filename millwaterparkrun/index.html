@@ -584,9 +584,12 @@
         .dashboard-tip strong { color: var(--bay-dark); }
         .dashboard-tip svg { width: 20px; min-width: 20px; height: 20px; margin-top: 2px; color: var(--grass); }
 
-        /* Share section */
+        /* Share */
 
-        .share-section { padding: 90px 0 110px; background: var(--bay-pale); }
+        .share-section {
+            padding: 90px 0 110px;
+            background: var(--bay-pale);
+        }
 
         .share-feature {
             position: relative;
@@ -610,17 +613,21 @@
             color: var(--white);
         }
 
-        .share-copy .eyebrow { margin-bottom: 16px; }
+        .share-copy .eyebrow {
+            margin-bottom: 16px;
+            color: var(--sun-light);
+        }
 
-        .share-copy h3 {
+        .share-copy h2 {
             margin-bottom: 14px;
+            color: var(--white);
             font-size: clamp(1.9rem, 4vw, 3rem);
             font-weight: 800;
             letter-spacing: -0.05em;
             line-height: 1.08;
         }
 
-        .share-copy p {
+        .share-copy > p {
             max-width: 480px;
             margin-bottom: 28px;
             color: rgba(255, 255, 255, 0.82);
@@ -628,7 +635,11 @@
             line-height: 1.75;
         }
 
-        .share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .share-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
 
         .share-button {
             display: inline-flex;
@@ -643,39 +654,71 @@
             color: var(--white);
             font: inherit;
             font-size: 0.84rem;
-            white-space: nowrap;
             font-weight: 800;
+            white-space: nowrap;
             cursor: pointer;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
-        .share-button:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.18); }
-        .share-button.is-primary { border-color: transparent; background: var(--sun); color: var(--bay-dark); }
-        .share-button.is-primary:hover { background: var(--sun-light); }
-        .share-button svg { width: 18px; height: 18px; }
-
-        @media (min-width: 1101px) {
-            .share-actions { flex-wrap: nowrap; }
+        .share-button svg {
+            width: 18px;
+            height: 18px;
         }
 
-        /* Share image */
+        .share-button:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .share-button-primary {
+            border-color: transparent;
+            background: var(--sun);
+            color: var(--bay-dark);
+        }
+
+        .share-button-primary:hover {
+            background: var(--sun-light);
+        }
+
+        .share-button-secondary {
+            border-color: rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .share-button-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.18);
+            color: var(--white);
+        }
+
+        .share-status {
+            min-height: 1.5em;
+            margin-top: 14px;
+            color: var(--sun-light);
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        /* Share image card. The image is a CSS background, not an <img>,
+           so Facebook does not pick it up as the link preview. */
 
         .share-card {
             width: 100%;
             max-width: 440px;
-            margin-inline: auto;
+            margin: 0 auto;
             overflow: hidden;
             border-radius: var(--radius-medium);
             padding: 12px;
             background: var(--white);
             box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
-            color: var(--charcoal);
             transform: rotate(2deg);
         }
 
-        /* A background image, not an <img>, so Facebook does not pick it up as the link preview */
         .share-card-image {
             width: 100%;
             aspect-ratio: 16 / 9;
@@ -683,39 +726,100 @@
             background: #e9f0f1 url("millwater-parkrun-share.jpg?v=20261204") center / cover no-repeat;
         }
 
-        @media (min-width: 1101px) {
-            .share-card { width: calc(100% + 44px); max-width: none; margin-inline: -22px; }
-        }
+        /* Share pop-up */
 
-        /* Pop-up message */
-
-        .toast {
+        .share-modal-overlay {
             position: fixed;
-            z-index: 60;
-            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-            left: 50%;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            width: max-content;
-            max-width: min(460px, calc(100% - 32px));
-            padding: 16px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 18px;
-            background: var(--bay-dark);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-            color: var(--white);
-            font-size: 0.88rem;
-            font-weight: 700;
-            line-height: 1.5;
-            opacity: 0;
-            pointer-events: none;
-            transform: translate(-50%, 20px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(14, 36, 44, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
 
-        .toast.visible { opacity: 1; transform: translate(-50%, 0); }
-        .toast svg { width: 20px; min-width: 20px; height: 20px; margin-top: 1px; color: var(--sun-light); }
+        .share-modal-overlay.open {
+            display: flex;
+        }
+
+        .share-modal {
+            width: min(420px, 100%);
+            padding: 34px 28px 28px;
+            border-radius: var(--radius-large);
+            background: var(--white);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .share-modal h3 {
+            margin-bottom: 10px;
+            color: var(--bay-dark);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .share-modal p {
+            margin-bottom: 24px;
+            color: var(--body-text);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .share-modal .share-button {
+            width: 100%;
+        }
+
+        @media (min-width: 1101px) {
+            .share-actions {
+                flex-wrap: nowrap;
+            }
+
+            .share-card {
+                width: calc(100% + 44px);
+                max-width: none;
+                margin-inline: -22px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .share-feature {
+                grid-template-columns: 1fr;
+            }
+
+            .share-card {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .share-section {
+                padding: 70px 0 90px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .share-feature {
+                padding: 28px 22px;
+                border-radius: 24px;
+            }
+
+            .share-actions {
+                flex-direction: column;
+            }
+
+            .share-button {
+                width: 100%;
+            }
+
+            .share-card {
+                padding: 10px;
+                transform: none;
+            }
+        }
 
         /* Closing */
 
@@ -871,9 +975,6 @@
             .tutorial-card:last-child { grid-column: 1 / -1; }
             .dashboard-section, .tutorial-section { padding: 90px 0; }
             .dashboard-tip { display: flex; }
-            .share-feature { grid-template-columns: 1fr; }
-            .share-section { padding: 70px 0 90px; }
-            .share-card { max-width: 400px; padding: 10px; transform: none; }
         }
 
         @media (max-width: 600px) {
@@ -915,9 +1016,6 @@
             .dashboard-tip { padding: 16px; font-size: 0.82rem; }
             .closing-section { padding: 90px 0; }
             .closing-content h2 { font-size: 2.65rem; }
-            .share-feature { padding: 28px 22px; border-radius: 24px; }
-            .share-actions { flex-direction: column; }
-            .share-button { width: 100%; }
             .scroll-top { right: 16px; bottom: 16px; width: 46px; height: 46px; }
         }
 
@@ -1191,40 +1289,108 @@
 
                     <div class="share-copy">
 
-                        <div class="eyebrow">Share the dashboard</div>
+                        <div class="eyebrow">Spread the word</div>
 
-                        <h3>Want a shareable image for social media?</h3>
+                        <h2>Show off this week's dashboard.</h2>
 
                         <p>
-                            Save the image, copy the post text and link, then add
-                            both to your club page or group so your
-                            community can jump straight in.
+                            Grab the image, copy the caption and drop both
+                            into your next Millwater parkrun post.
                         </p>
 
                         <div class="share-actions">
 
-                            <button class="share-button is-primary" id="saveImageButton" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                            <button
+                                class="share-button share-button-primary"
+                                id="saveImageButton"
+                                type="button"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3v12"></path>
+                                    <path d="m7 10 5 5 5-5"></path>
+                                    <path d="M5 21h14"></path>
+                                </svg>
                                 Save the image
                             </button>
 
-                            <button class="share-button" id="copyCaptionButton" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
-                                Copy post text and link
+                            <button
+                                class="share-button share-button-secondary"
+                                id="copyPostButton"
+                                type="button"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                                    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+                                </svg>
+                                <span id="copyPostLabel">Copy post text and link</span>
                             </button>
 
                         </div>
 
+                        <p
+                            class="share-status"
+                            id="shareStatus"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
                     </div>
 
-                    <div class="share-card">
-                        <div class="share-card-image" role="img" aria-label="Share image for the Millwater parkrun dashboard"></div>
-                    </div>
+                    <figure class="share-card">
+                        <div
+                            class="share-card-image"
+                            role="img"
+                            aria-label="Millwater parkrun dashboard snapshot for the latest event"
+                        ></div>
+                    </figure>
 
                 </div>
 
             </div>
         </section>
+
+        <div
+            class="share-modal-overlay"
+            id="shareModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shareModalTitle"
+        >
+            <div class="share-modal">
+
+                <h3 id="shareModalTitle">Image saved</h3>
+
+                <p id="shareModalText">
+                    Look in your Downloads folder. It is ready to attach to
+                    your post.
+                </p>
+
+                <button
+                    class="share-button share-button-primary"
+                    id="closeShareModal"
+                    type="button"
+                >
+                    Got it
+                </button>
+
+            </div>
+        </div>
 
         <section class="closing-section">
             <div class="page-width">
@@ -1277,13 +1443,6 @@
         </svg>
     </button>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 6 9 17l-5-5"></path>
-        </svg>
-        <span id="toastMessage"></span>
-    </div>
-
     <script>
         const menuButton = document.getElementById("menuButton");
         const navigationLinks = document.getElementById("navigationLinks");
@@ -1333,82 +1492,170 @@
         });
 
         // Share section
-        const SHARE_URL = "https://parkrun.datawithandrea.com.au/millwaterparkrun/";
-        const SHARE_IMAGE = "millwater-parkrun-share.jpg";
-        const SHARE_TEXT = "Saturday's Millwater parkrun, with a little extra \uD83D\uDCCA Explore the results, discover milestones, check out the clubs and age groups, and see where you fit in!";
-        const SHARE_CAPTION = SHARE_TEXT + " " + SHARE_URL;
+
+        const SHARE_IMAGE_URL = "millwater-parkrun-share.jpg";
+        const SHARE_FILE_NAME = "millwater-parkrun-dashboard.jpg";
+        const SHARE_PAGE_URL =
+            "https://parkrun.datawithandrea.com.au/millwaterparkrun/";
+        const SHARE_CAPTION =
+            "Saturday's Millwater parkrun, with a little extra \uD83D\uDCCA " +
+            "Explore the results, discover milestones, check out the clubs " +
+            "and age groups, and see where you fit in!";
 
         const saveImageButton = document.getElementById("saveImageButton");
-        const copyCaptionButton = document.getElementById("copyCaptionButton");
-        const toast = document.getElementById("toast");
-        const toastMessage = document.getElementById("toastMessage");
+        const copyPostButton = document.getElementById("copyPostButton");
+        const copyPostLabel = document.getElementById("copyPostLabel");
+        const shareStatus = document.getElementById("shareStatus");
+        const shareModal = document.getElementById("shareModal");
+        const shareModalTitle = document.getElementById("shareModalTitle");
+        const shareModalText = document.getElementById("shareModalText");
+        const closeShareModalButton = document.getElementById("closeShareModal");
 
         const isTouch = window.matchMedia("(pointer: coarse)").matches;
         const isIOS =
             /iPad|iPhone|iPod/.test(navigator.userAgent) ||
             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-        let toastTimer;
+        function openShareModal(title, message) {
+            shareModalTitle.textContent = title;
+            shareModalText.textContent = message;
+            shareModal.classList.add("open");
+            closeShareModalButton.focus();
+        }
 
-        function showToast(message, duration = 7000) {
-            toastMessage.textContent = message;
-            toast.classList.add("visible");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove("visible"), duration);
+        function closeShareModal() {
+            shareModal.classList.remove("open");
+            saveImageButton.focus();
         }
 
         async function getShareFile() {
-            const response = await fetch(SHARE_IMAGE, { cache: "no-store" });
+            const response = await fetch(SHARE_IMAGE_URL, { cache: "no-store" });
+
+            if (!response.ok) {
+                throw new Error("Image not found");
+            }
+
             const blob = await response.blob();
-            return new File([blob], SHARE_IMAGE, { type: blob.type || "image/jpeg" });
+
+            return new File([blob], SHARE_FILE_NAME, {
+                type: blob.type || "image/jpeg"
+            });
         }
 
-        function saveFile(file) {
-            const objectUrl = URL.createObjectURL(file);
+        function downloadFile(file) {
+            const blobUrl = URL.createObjectURL(file);
             const link = document.createElement("a");
-            link.href = objectUrl;
-            link.download = SHARE_IMAGE;
+            link.href = blobUrl;
+            link.download = SHARE_FILE_NAME;
             document.body.appendChild(link);
             link.click();
             link.remove();
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
         }
 
-        // Save the image
         saveImageButton.addEventListener("click", async () => {
+            shareStatus.textContent = "";
+
             try {
                 const file = await getShareFile();
 
-                // iPhones and iPads cannot save straight to Photos from a web page,
-                // so open the share menu, which has a Save Image option
-                if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
-                    showToast("Tap Save Image in the menu to add it to your Photos, then attach it to your post.", 9000);
+                // iPhones and iPads cannot save straight to Photos from a web
+                // page, so open the share menu, which has a Save Image option
+                if (
+                    isIOS &&
+                    navigator.canShare &&
+                    navigator.canShare({ files: [file] })
+                ) {
+                    shareStatus.textContent =
+                        "Tap Save Image in the menu to add it to your Photos.";
+
                     await navigator.share({ files: [file] });
-                    showToast("Done. Your image is ready to attach to your post.");
+
+                    shareStatus.textContent = "";
+                    openShareModal(
+                        "Image ready",
+                        "If you tapped Save Image, it is now in your Photos, ready to attach to your post."
+                    );
                     return;
                 }
 
-                saveFile(file);
+                downloadFile(file);
 
-                showToast(
-                    isTouch
-                        ? "Image downloaded to your phone. Find it in your gallery or Downloads, ready to attach to your post."
-                        : "Image saved to your Downloads folder, ready to attach to your post."
-                );
+                if (isTouch) {
+                    openShareModal(
+                        "Image saved",
+                        "Find it in your gallery or Downloads folder. It is ready to attach to your post."
+                    );
+                } else {
+                    openShareModal(
+                        "Image saved",
+                        "Look in your Downloads folder. It is ready to attach to your post."
+                    );
+                }
             } catch (error) {
-                if (error && error.name === "AbortError") { return; }
-                window.open(SHARE_IMAGE, "_blank");
-                showToast("Press and hold the image to save it, then attach it to your post.");
+                // Closing the iOS share menu is not an error
+                if (error && error.name === "AbortError") {
+                    shareStatus.textContent = "";
+                    return;
+                }
+
+                shareStatus.textContent =
+                    "Sorry, the image could not be saved. Try again in a moment.";
             }
         });
 
-        // Copy the post text and link
-        copyCaptionButton.addEventListener("click", async () => {
+        async function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+
+            const helper = document.createElement("textarea");
+            helper.value = text;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand("copy");
+            helper.remove();
+        }
+
+        copyPostButton.addEventListener("click", async () => {
+            shareStatus.textContent = "";
+
             try {
-                await navigator.clipboard.writeText(SHARE_CAPTION);
-                showToast("Post text and link copied. Paste it into your post.");
+                await copyToClipboard(
+                    SHARE_CAPTION + "\n\n" + SHARE_PAGE_URL
+                );
+
+                copyPostLabel.textContent = "Copied!";
+                shareStatus.textContent =
+                    "Post text and link copied. Paste it into your post.";
+
+                setTimeout(() => {
+                    copyPostLabel.textContent = "Copy post text and link";
+                }, 2500);
             } catch (error) {
-                window.prompt("Copy your post text:", SHARE_CAPTION);
+                shareStatus.textContent =
+                    "Sorry, copying did not work. Please try again.";
+            }
+        });
+
+        closeShareModalButton.addEventListener("click", closeShareModal);
+
+        shareModal.addEventListener("click", (event) => {
+            if (event.target === shareModal) {
+                closeShareModal();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (
+                event.key === "Escape" &&
+                shareModal.classList.contains("open")
+            ) {
+                closeShareModal();
             }
         });
     </script>
