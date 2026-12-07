@@ -1297,6 +1297,203 @@
             }
         }
 
+        /* Share section */
+        .share-section {
+            padding: 90px 0 110px;
+            background: var(--ivory);
+        }
+        .share-feature {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: clamp(32px, 4vw, 56px);
+            overflow: hidden;
+            padding: clamp(32px, 5vw, 64px);
+            border-radius: var(--radius-large);
+            background:
+                radial-gradient(
+                    circle at 86% 14%,
+                    rgba(217, 160, 102, 0.18),
+                    transparent 32%
+                ),
+                linear-gradient(
+                    145deg,
+                    #101a24 0%,
+                    #1c2e40 100%
+                );
+            box-shadow: var(--shadow);
+            color: var(--white);
+        }
+        .share-feature::before {
+            position: absolute;
+            bottom: -220px;
+            left: -180px;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 50%;
+            content: "";
+        }
+        .share-copy {
+            position: relative;
+            z-index: 2;
+        }
+        .share-copy .eyebrow {
+            margin-bottom: 16px;
+            color: var(--tourist-light);
+        }
+        .share-copy h3 {
+            margin-bottom: 14px;
+            color: var(--white);
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            line-height: 1.08;
+        }
+        .share-copy p {
+            max-width: 480px;
+            margin-bottom: 28px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+        .share-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .share-button {
+            display: inline-flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 20px;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease;
+        }
+        .share-button:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .share-button.is-primary {
+            border-color: transparent;
+            background: var(--tourist);
+            color: var(--forest-deep);
+        }
+        .share-button.is-primary:hover {
+            background: var(--tourist-light);
+        }
+        .share-button svg {
+            width: 18px;
+            height: 18px;
+        }
+        .share-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            margin-inline: auto;
+            padding: 12px;
+            border-radius: var(--radius-medium);
+            background: var(--white);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+            transform: rotate(2deg);
+        }
+        /* A background image, not an <img>, so social sites do not pick it up as the link preview */
+        .share-card-image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 10px;
+            background: var(--stone-light) url("share.jpg") center / contain no-repeat;
+        }
+        .toast {
+            position: fixed;
+            z-index: 60;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: max-content;
+            max-width: min(460px, calc(100% - 32px));
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            background: var(--forest-dark);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            color: var(--white);
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.5;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 20px);
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease;
+        }
+        .toast.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+        .toast svg {
+            width: 20px;
+            min-width: 20px;
+            height: 20px;
+            margin-top: 1px;
+            color: var(--tourist-light);
+        }
+        @media (min-width: 1101px) {
+            .share-actions {
+                flex-wrap: nowrap;
+            }
+        }
+        @media (max-width: 1000px) {
+            .share-feature {
+                grid-template-columns: 1fr;
+            }
+            .share-card {
+                max-width: 420px;
+            }
+        }
+        @media (max-width: 850px) {
+            .share-section {
+                padding: 70px 0 90px;
+            }
+        }
+        @media (max-width: 680px) {
+            .share-feature {
+                padding: 28px 22px;
+                border-radius: 24px;
+            }
+            .share-actions {
+                flex-direction: column;
+            }
+            .share-button {
+                width: 100%;
+            }
+            .share-card {
+                padding: 10px;
+                transform: none;
+            }
+        }
+
         .site-footer {
             padding: 31px 0;
             background: #0d1620;
@@ -2250,6 +2447,76 @@
         </section>
 
         <section
+            class="share-section"
+            id="share"
+        >
+            <div class="page-width">
+
+                <div class="share-feature reveal">
+
+                    <div class="share-copy">
+
+                        <div class="eyebrow">
+                            Share the dashboard
+                        </div>
+
+                        <h3>
+                            Want to share this week's World Tourists?
+                        </h3>
+
+                        <p>
+                            Save the image and download this week's stories
+                            as text, then add both to your post or group so
+                            everyone can see how the tourists got on.
+                        </p>
+
+                        <div class="share-actions">
+
+                            <button
+                                class="share-button is-primary"
+                                id="saveImageButton"
+                                type="button"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3v12"></path>
+                                    <path d="m7 10 5 5 5-5"></path>
+                                    <path d="M5 21h14"></path>
+                                </svg>
+                                Save the image
+                            </button>
+
+                            <button
+                                class="share-button"
+                                id="downloadTextButton"
+                                type="button"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+                                    <path d="M14 3v5h5"></path>
+                                    <path d="M9 13h6"></path>
+                                    <path d="M9 17h6"></path>
+                                </svg>
+                                Download the text
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="share-card">
+                        <div
+                            class="share-card-image"
+                            role="img"
+                            aria-label="Share image for the parkrun World Tourists dashboard"
+                        ></div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section
             class="feedback-section"
             id="feedback"
         >
@@ -2479,6 +2746,13 @@
         </svg>
     </button>
 
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+        <span id="toastMessage"></span>
+    </div>
+
     <script>
         const menuButton =
             document.getElementById("menuButton");
@@ -2618,6 +2892,162 @@
                 feedbackSubmit.disabled = false;
                 feedbackSubmit.firstChild.textContent = originalLabel;
             }
+        });
+
+        // ---- Share section (image + this week's stories as text) ----
+        const SHARE_URL =
+            "https://parkrun.datawithandrea.com.au/clubs/parkrunworldtourists/";
+        const SHARE_IMAGE = "share.jpg";
+        const SHARE_IMAGE_NAME = "parkrun-world-tourists-dashboard.jpg";
+        const SHARE_TEXT_NAME = "parkrun-world-tourists-stories.txt";
+
+        const saveImageButton =
+            document.getElementById("saveImageButton");
+
+        const downloadTextButton =
+            document.getElementById("downloadTextButton");
+
+        const toast =
+            document.getElementById("toast");
+
+        const toastMessage =
+            document.getElementById("toastMessage");
+
+        const isTouch =
+            window.matchMedia("(pointer: coarse)").matches;
+
+        const isIOS =
+            /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        let toastTimer;
+
+        function showToast(message, duration = 7000) {
+            toastMessage.textContent = message;
+            toast.classList.add("visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("visible");
+            }, duration);
+        }
+
+        function saveFile(file, fileName) {
+            const objectUrl = URL.createObjectURL(file);
+            const link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        }
+
+        async function getShareImage() {
+            const response = await fetch(SHARE_IMAGE, { cache: "no-store" });
+
+            if (!response.ok) {
+                throw new Error("Image not found");
+            }
+
+            const blob = await response.blob();
+
+            return new File([blob], SHARE_IMAGE_NAME, {
+                type: blob.type || "image/jpeg"
+            });
+        }
+
+        saveImageButton.addEventListener("click", async () => {
+            try {
+                const file = await getShareImage();
+
+                // iPhones and iPads cannot save straight to Photos from a web
+                // page, so open the share menu, which has a Save Image option
+                if (
+                    isIOS &&
+                    navigator.canShare &&
+                    navigator.canShare({ files: [file] })
+                ) {
+                    showToast(
+                        "Tap Save Image in the menu to add it to your Photos, then attach it to your post.",
+                        9000
+                    );
+                    await navigator.share({ files: [file] });
+                    showToast("Done. Your image is ready to attach to your post.");
+                    return;
+                }
+
+                saveFile(file, SHARE_IMAGE_NAME);
+
+                showToast(
+                    isTouch
+                        ? "Image downloaded to your phone. Find it in your gallery or Downloads, ready to attach to your post."
+                        : "Image saved to your Downloads folder, ready to attach to your post."
+                );
+            } catch (error) {
+                if (error && error.name === "AbortError") {
+                    return;
+                }
+
+                window.open(SHARE_IMAGE, "_blank");
+                showToast(
+                    "Press and hold the image to save it, then attach it to your post."
+                );
+            }
+        });
+
+        // Builds the text from whatever is currently in the stories section,
+        // so it updates automatically whenever the stories are refreshed.
+        function buildStoriesText() {
+            const clean = (value) =>
+                value.replace(/\s+/g, " ").trim();
+
+            const heading =
+                clean(document.getElementById("insightsSubheading").textContent);
+
+            const stats = Array.from(
+                document.querySelectorAll(".stat-strip .stat-card")
+            ).map((card) => {
+                const value = clean(card.querySelector("strong").textContent);
+                const label = clean(card.querySelector("span").textContent);
+                return value + " " + label.toLowerCase();
+            });
+
+            const stories = Array.from(
+                document.querySelectorAll(".stories .story-card")
+            ).map((card) => {
+                const label = clean(
+                    card.querySelector(".story-label").textContent
+                );
+                const body = card.querySelector("p").cloneNode(true);
+                body.querySelector(".story-label").remove();
+
+                return label.toUpperCase() + "\n" + clean(body.textContent);
+            });
+
+            return [
+                "parkrun World Tourists",
+                heading,
+                "",
+                stats.join(" | "),
+                "",
+                stories.join("\n\n"),
+                "",
+                "Explore the full interactive dashboard: " + SHARE_URL
+            ].join("\n");
+        }
+
+        downloadTextButton.addEventListener("click", () => {
+            const file = new Blob([buildStoriesText()], {
+                type: "text/plain;charset=utf-8"
+            });
+
+            saveFile(file, SHARE_TEXT_NAME);
+
+            showToast(
+                isTouch
+                    ? "Text downloaded to your phone. Open it from Downloads or the Files app, then copy it into your post."
+                    : "Text saved to your Downloads folder. Open it, copy it and paste it into your post."
+            );
         });
 
         // ---- This week's stories (insights.json) ----
