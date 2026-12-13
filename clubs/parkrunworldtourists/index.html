@@ -713,6 +713,14 @@
             font-weight: 600;
             line-height: 1.6;
         }
+        .story-card p a {
+            color: var(--tourist-dark);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .story-card p a:hover {
+            color: var(--forest-dark);
+        }
         .regional-summary {
             flex: 1;
         }
@@ -1928,14 +1936,14 @@
                         </svg>
                     </div>
                     <div class="group-reminder-body">
-                        <strong>Two new members. Now let's find the rest.</strong>
+                        <strong>No new members this week. Be counted!</strong>
                         <p>
-                            Two new members joined the club this week, taking
-                            us to 1,169. The Facebook group has grown to around
-                            3,860 members, and everyone in it has already run
-                            parkrun in four or more countries. They all
-                            qualify, they just haven't named the club on
-                            their parkrun profile, which leaves roughly
+                            No one new joined the club this week, so we're
+                            holding at 1,169 members. The Facebook group is
+                            steady at around 3,860, and everyone in it has
+                            already run parkrun in four or more countries.
+                            They all qualify, they just haven't named the club
+                            on their parkrun profile, which leaves roughly
                             2,700 World Tourists the dashboard can't see. If
                             that's you, it takes a minute.
                             <a
@@ -1987,7 +1995,7 @@
                     </h2>
 
                     <p id="insightsSubheading">
-                        Results from 5 December 2026.
+                        Results from 12 December 2026.
                     </p>
 
                 </div>
@@ -1998,11 +2006,11 @@
                         <span>Participants</span>
                     </div>
                     <div class="stat-card">
-                        <strong>20</strong>
+                        <strong>19</strong>
                         <span>Countries</span>
                     </div>
                     <div class="stat-card">
-                        <strong>563</strong>
+                        <strong>552</strong>
                         <span>Events</span>
                     </div>
                 </div>
@@ -2012,31 +2020,34 @@
                     <article class="story-card reveal">
                         <span class="story-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
                             </svg>
                         </span>
                         <p>
-                            <span class="story-label">Fastest tourist</span>
-                            A dead heat at the top: Wout van Dijk at Máxima in
-                            the Netherlands and Nathan Heaver at Riverlution in
-                            New Zealand both ran 18:12. Chaoran Sun was next
-                            with 18:36 at Jeskyns Community Woodland in the UK.
-                            Only 9 tourists dipped under 20 minutes.
+                            <span class="story-label">The typical tourist</span>
+                            The typical tourist finished in 33:46, and 29 minutes
+                            was the sweet spot, with 48 tourists crossing the line
+                            somewhere between 29:00 and 29:59. 89 tourists
+                            finished in under 25 minutes, and 7 of them broke 20.
                         </p>
                     </article>
 
                     <article class="story-card reveal">
                         <span class="story-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 22V4"/>
-                                <path d="M4 4c4-2 6 2 10 0 2-1 4 0 6 0v9c-2 0-4-1-6 0-4 2-6-2-10 0"/>
+                                <path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/>
+                                <circle cx="12" cy="9" r="2.4"/>
                             </svg>
                         </span>
                         <p>
-                            <span class="story-label">First across the line</span>
-                            Just one tourist won their event this week: Steve
-                            Amor in 20:43 at Old Esk Railway Station in
-                            Australia.
+                            <span class="story-label">From 60 degrees north to 46 south</span>
+                            Urheilupuisto in Finland was the northernmost
+                            stop at 60.4 degrees north, while Invercargill in
+                            New Zealand was the furthest south at 46.4 degrees.
+                            Flaxmere in New Zealand was the furthest east and
+                            Central parkrun in Burnaby, Canada, the furthest west.
+                            Roughly 72% of tourists ran north of the equator.
                         </p>
                     </article>
 
@@ -2051,13 +2062,14 @@
                             </svg>
                         </span>
                         <p>
-                            <span class="story-label">Busiest event</span>
-                            parkrun Didžioji Dailidė in Lithuania drew 23
-                            tourists, the biggest crowd since Jamaica Pond
-                            hosted 31 on Thanksgiving Thursday. Winchester was
-                            next on 8, then Belton House on 7. Meanwhile 387
-                            events welcomed exactly one World Tourist, and only
-                            10 hosted five or more.
+                            <span class="story-label">Event Insights cameos</span>
+                            Some of the events with their own Event Insights dashboards
+                            welcomed World Tourists. <a href="https://parkrun.datawithandrea.com.au/bushyparkrun/">Bushy</a> and
+                            <a href="https://parkrun.datawithandrea.com.au/maidenheadparkrun/">Maidenhead</a> had 2, and
+                            <a href="https://parkrun.datawithandrea.com.au/jeuneparkparkrun/">Jeune Park</a>,
+                            <a href="https://parkrun.datawithandrea.com.au/cornwallparkparkrun/">Cornwall Park</a> and
+                            <a href="https://parkrun.datawithandrea.com.au/bargaraparkrun/">Bargara</a>
+                            had one apiece. Click through to explore their dashboards.
                         </p>
                     </article>
 
@@ -2072,12 +2084,13 @@
                             </svg>
                         </span>
                         <p>
-                            <span class="story-label">Lithuania makes its mark</span>
-                            All 23 of Lithuania's tourists ran at that single
-                            event, enough to tie New Zealand for fourth place
-                            among countries, up from just 2 two weeks ago.
-                            Eswatini also made the map, with two tourists at
-                            Mbabane.
+                            <span class="story-label">Poland climbs, Lithuania cools off</span>
+                            Poland climbed to fourth place for tourist finishers
+                            with 35, ahead of New Zealand on 26 and Germany on 24.
+                            Lithuania's big week was a one-off, with its tourists
+                            dropping from 23 to 2, and Eswatini was off the map
+                            this time. Overall, 19 countries and 552 events took
+                            part.
                         </p>
                     </article>
 
@@ -2092,44 +2105,12 @@
                         </span>
                         <p>
                             <span class="story-label">Volunteers</span>
-                            257 tourists volunteered, just two fewer than last
-                            week, and 210 of them also ran. Tail Walker took the
-                            top spot with 37, ahead of Parkwalker on 32, with
-                            Volunteer Co-ordinator and Report Writer tied on 27.
-                            66 tourists took on more than one role.
-                        </p>
-                    </article>
-
-                    <article class="story-card reveal">
-                        <span class="story-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="8" y="2" width="8" height="4" rx="1"/>
-                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                            </svg>
-                        </span>
-                        <p>
-                            <span class="story-label">Five jobs, one event</span>
-                            Linda Breekveldt covered five roles at Māngere
-                            Bridge in New Zealand: Run Director, Event Day
-                            Course Check, Report Writer, Results Processor and
-                            Pre-event Setup. We hope someone brought her a
-                            coffee.
-                        </p>
-                    </article>
-
-                    <article class="story-card reveal">
-                        <span class="story-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="8" y="2" width="8" height="4" rx="1"/>
-                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                            </svg>
-                        </span>
-                        <p>
-                            <span class="story-label">Report writer, back in Scotland</span>
-                            David Main-Reade is back in Scotland, token sorting
-                            and running 23:56 at Ae Forest, while still writing
-                            the run reports for Beecraigs Country Park and
-                            Polkemmet Country. No jet lag excuses this week.
+                            267 tourists volunteered, the third-biggest volunteer
+                            week on record behind 285 and 269, and 221 of them also
+                            ran. Parkwalker was back on top with 37, followed by
+                            Pre-event Setup on 29 and Tail Walker on 26. The rarest
+                            jobs were Sign Language Support, VI Guide and Number
+                            Checker, with a single tourist each.
                         </p>
                     </article>
 
@@ -2142,9 +2123,28 @@
                         </span>
                         <p>
                             <span class="story-label">Side by side</span>
-                            One pair crossed the line in the exact same second,
-                            in back-to-back positions: Zoe McVinnie and Pippa
-                            White in 35:45 at Fairview in Ireland.
+                            Three pairs crossed the line in the exact same second,
+                            and all three finished in back-to-back positions: Tanja
+                            Somers and Eliza Orasanu in 52:32 at Alstervorland in
+                            Germany, Manua Hawa and Markus Geiger in 37:35 at Bay
+                            East Garden in Singapore, and Heather Morgan and Jacqui
+                            O'Connell in 34:38 at Willow in Australia.
+                        </p>
+                    </article>
+
+                    <article class="story-card reveal">
+                        <span class="story-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="8" y="2" width="8" height="4" rx="1"/>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            </svg>
+                        </span>
+                        <p>
+                            <span class="story-label">Report writer, Netherlands edition</span>
+                            David Main-Reade ran 24:40 at PARK21 in the
+                            Netherlands this week, and the run report for Beecraigs
+                            Country Park in Scotland still got filed on time.
+                            Another continent, another deadline met.
                         </p>
                     </article>
 
@@ -3020,6 +3020,12 @@
                 );
                 const body = card.querySelector("p").cloneNode(true);
                 body.querySelector(".story-label").remove();
+
+                body.querySelectorAll("a").forEach((link) => {
+                    link.replaceWith(
+                        clean(link.textContent) + " (" + link.href + ")"
+                    );
+                });
 
                 return label.toUpperCase() + "\n" + clean(body.textContent);
             });
